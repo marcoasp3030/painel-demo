@@ -78,8 +78,11 @@ describe("tema", () => {
   });
 
   test("cantos e títulos mudam por variável e classe; sem aparência usa o padrão", () => {
-    expect(vars({ ...base, cantos: "retos" })["--radius-2xl"]).toBe("0.375rem");
-    expect(vars(base)["--radius-2xl"]).toBeUndefined();
+    expect(vars({ ...base, cantos: "retos" })["--radius"]).toBe("-4px");
+    expect(vars({ ...base, cantos: "arredondado" })["--radius"]).toBe("1rem");
+    expect(vars(base)["--radius"]).toBeUndefined();
+    expect(vars({ ...base, titulos: "moderna" })["--fonte-titulos"]).toContain("Inter");
+    expect(vars({ ...base, titulos: "classica" })["--fonte-titulos"]).toContain("Fraunces");
     expect(temaDoCardapio({ ...base, titulos: "moderna" }).classe).toBe("cd-titulos-modernos");
     expect((temaDoCardapio(null).estilo as Record<string, string>)["--purple-800"]).toBe("#2e2340");
   });

@@ -18,7 +18,7 @@ import { usarCodigoRecuperacao } from "@/lib/seguranca.functions";
 import { aceitarConvite, verConvite } from "@/lib/usuarios.functions";
 import { bootstrapSuperAdmin } from "@/lib/platform.functions";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { LuxtiaWordmark } from "@/components/luxtia/Brand";
+import { LogoSkyone } from "@/components/luxtia/Brand";
 import { CampoSenha } from "@/components/luxtia/entrada/CampoSenha";
 import { CodigoOtp } from "@/components/luxtia/entrada/CodigoOtp";
 import { MedidorSenha } from "@/components/luxtia/entrada/MedidorSenha";
@@ -305,8 +305,8 @@ function Login() {
       <PainelMarca />
 
       <main className="flex flex-col bg-base-50 px-6 py-8 sm:px-10">
-        <div className="lg:hidden">
-          <LuxtiaWordmark tone="dark" />
+        <div className="flex items-center gap-2.5 lg:hidden">
+          <LogoSkyone tone="dark" className="h-7" />
         </div>
         <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">
           <h2 className="font-display text-4xl leading-tight text-purple-800">{titulo}</h2>

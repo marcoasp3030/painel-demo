@@ -306,10 +306,10 @@ export function StatusBadge({ status }: { status: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${
-        active ? "bg-purple-100 text-purple-700" : "bg-base-100 text-ink-500"
+        active ? "bg-success-soft text-success" : "border border-base-200 bg-[#f8f8f8] text-ink-500"
       }`}
     >
-      <span className={`size-1.5 rounded-full ${active ? "bg-purple-500" : "bg-ink-300"}`} />
+      <span className={`size-1.5 rounded-full ${active ? "bg-success" : "bg-ink-300"}`} />
       {active ? "Ativo" : "Suspenso"}
     </span>
   );

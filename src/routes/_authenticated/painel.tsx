@@ -25,8 +25,10 @@ function Painel() {
 
   useEffect(() => {
     if (!data) return;
-    if (data.isSuperAdmin) navigate({ to: "/admin", replace: true });
-    else if (data.tenant) navigate({ to: "/ia/conversas", replace: true });
+    // Quem vê vendas (super admin e gestor da empresa) entra direto na Visão de vendas.
+    if (data.isSuperAdmin || (data.tenant && data.isTenantAdmin)) {
+      navigate({ to: "/ia/visao-vendas", replace: true });
+    } else if (data.tenant) navigate({ to: "/ia/conversas", replace: true });
   }, [data, navigate]);
 
   return (

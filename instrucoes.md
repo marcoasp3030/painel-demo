@@ -1,3 +1,9 @@
+## Super admin local marco.santos (30/11/2026)
+
+- No banco do `painel-local` não havia `marco.santos@ticway.com.br`. A conta foi criada, e-mail confirmado, papel `super_admin`. A senha não ficou em arquivo.
+- `admin@luxtia.local` continua. MFA global deste ambiente está desligado. Entrada: http://127.0.0.1:8081
+- Não altera o painel publicado.
+
 ## Pedidos: lista atualiza sozinha (04/11/2026)
 
 - Lista: a cada 15 s (aba visível) só a 1ª página; pausa com diálogo de status aberto.
@@ -605,3 +611,11 @@ Sem alteração de schema: manter banco e ambiente atuais. Se precisar voltar, c
 ## Cardápio UX — publicação autorizada (13/10/2026)
 
 Nova tela publicada; somente painel recriado. Volta `painel:volta-cardapio-756361eb4dd0`; nova `painel:cardapio-ux-20261013` (`sha256:077a798d9a729c08672137909411eefa415cffc1774949c28cbd729ca0fa97d2`). Backup validado, bundle/logs sem segredos, HTTPS e leitura autenticada do By Koji aprovados: 888 itens, quatro unidades, zero escritas. “Agora: a confirmar” mantido. Gateway e demais containers preservados. Evidências e volta em `docs/VALIDACAO_CARDAPIO_UX.md`.
+
+## iFood e 99Food no ambiente local (demonstração)
+
+- As telas de iFood/99Food vieram do `origin/main` como arquivos novos (sem merge): Visão de vendas, Pedidos iFood, Pedidos 99Food, iFood (empresa), 99Food (empresa), Financeiro iFood e, em Integrações, iFood e 99Food.
+- O gateway local não tem essas rotas. Com `PAINEL_DEMO_DELIVERY=1` (só em `docker-compose.porta8081.yml`, fora do git), `src/lib/gateway/demo-delivery.server.ts` responde `/ifood/*`, `/99food/*`, `/pedidos/indicadores` e exclusão de pedido com dados fictícios. Sem a variável, nada muda.
+- Backup do estado anterior: branch `backup/antes-ifood-99-2026-12-01` (arquivos rastreados) e `~/Documents/painel-kiji-backup-2026-12-01.tgz` (pasta inteira, sem node_modules).
+- Depois do login, super admin e gestor da empresa caem direto em **Visão de vendas** (`src/routes/_authenticated/painel.tsx`); os demais usuários continuam em Conversas.
+- Visão de vendas tem o bloco **Comparação entre unidades** (`src/components/luxtia/ComparacaoUnidades.tsx`): ranking por faturamento/pedidos/ticket, variação, participação e canais por unidade. Aparece com 2+ unidades: até 3 em cartões; 4 ou mais viram destaques (maior faturamento, mais cresceu, maior ticket, precisa de atenção) + ranking em lista com busca e "ver todas". Na demonstração: 8 unidades (Consolação, Morumbi, Pinheiros, Moema, Vila Mariana, Tatuapé, Santana, Butantã).

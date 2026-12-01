@@ -23,7 +23,10 @@ export type IconeMenu =
   | "historico"
   | "comportamento"
   | "formulario"
-  | "aparencia";
+  | "aparencia"
+  | "vendas"
+  | "ifood"
+  | "food99";
 
 export type ItemMenu = {
   to: string;
@@ -57,12 +60,54 @@ const AGENTES_PLATAFORMA: ItemMenu[] = [
     modulo: "pedidos",
   },
   {
+    to: "/ia/visao-vendas",
+    label: "Visão de vendas",
+    grupo: "Atendimento",
+    icone: "vendas",
+    papeis: ["plataforma"],
+  },
+  {
+    to: "/ia/pedidos-ifood",
+    label: "Pedidos iFood",
+    grupo: "Atendimento",
+    icone: "ifood",
+    papeis: ["plataforma"],
+  },
+  {
+    to: "/ia/pedidos-99food",
+    label: "Pedidos 99Food",
+    grupo: "Atendimento",
+    icone: "food99",
+    papeis: ["plataforma"],
+  },
+  {
     to: "/ia/operacao",
     label: "Operação",
     grupo: "Atendimento",
     icone: "operacao",
     papeis: ["plataforma"],
     modulo: "operacao",
+  },
+  {
+    to: "/ia/configuracoes/ifood",
+    label: "iFood (empresa)",
+    grupo: "Loja",
+    icone: "ifood",
+    papeis: ["plataforma"],
+  },
+  {
+    to: "/ia/configuracoes/99food",
+    label: "99Food (empresa)",
+    grupo: "Loja",
+    icone: "food99",
+    papeis: ["plataforma"],
+  },
+  {
+    to: "/ia/ifood-financeiro",
+    label: "Financeiro iFood",
+    grupo: "Loja",
+    icone: "ifood",
+    papeis: ["plataforma"],
   },
   {
     to: "/ia/cardapio",
@@ -139,6 +184,20 @@ const AGENTES_PLATAFORMA: ItemMenu[] = [
     papeis: ["plataforma"],
   },
   {
+    to: "/ia/ifood",
+    label: "iFood",
+    grupo: "Integrações",
+    icone: "ifood",
+    papeis: ["plataforma"],
+  },
+  {
+    to: "/ia/99food",
+    label: "99Food",
+    grupo: "Integrações",
+    icone: "food99",
+    papeis: ["plataforma"],
+  },
+  {
     to: "/ia/canais",
     label: "Canais",
     grupo: "Integrações",
@@ -205,12 +264,54 @@ const AGENTES_EMPRESA: ItemMenu[] = [
     modulo: "pedidos",
   },
   {
+    to: "/ia/visao-vendas",
+    label: "Visão de vendas",
+    grupo: "Atendimento",
+    icone: "vendas",
+    papeis: ["gestor"],
+  },
+  {
+    to: "/ia/pedidos-ifood",
+    label: "Pedidos iFood",
+    grupo: "Atendimento",
+    icone: "ifood",
+    papeis: ["gestor"],
+  },
+  {
+    to: "/ia/pedidos-99food",
+    label: "Pedidos 99Food",
+    grupo: "Atendimento",
+    icone: "food99",
+    papeis: ["gestor"],
+  },
+  {
     to: "/ia/operacao",
     label: "Operação",
     grupo: "Atendimento",
     icone: "operacao",
     papeis: ["gestor", "supervisor"],
     modulo: "operacao",
+  },
+  {
+    to: "/ia/configuracoes/ifood",
+    label: "iFood",
+    grupo: "Loja",
+    icone: "ifood",
+    papeis: ["gestor"],
+  },
+  {
+    to: "/ia/configuracoes/99food",
+    label: "99Food",
+    grupo: "Loja",
+    icone: "food99",
+    papeis: ["gestor"],
+  },
+  {
+    to: "/ia/ifood-financeiro",
+    label: "Financeiro iFood",
+    grupo: "Loja",
+    icone: "ifood",
+    papeis: ["gestor"],
   },
   {
     to: "/ia/cardapio",

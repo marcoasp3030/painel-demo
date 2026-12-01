@@ -93,18 +93,21 @@ export function avisosDasCores(c: {
   return avisos;
 }
 
+/**
+ * O tema do projeto é `@theme inline`: as classes rounded-* já saem com `calc(var(--radius) ± n)`.
+ * Trocar `--radius-2xl` no estilo não muda nada; o que muda as classes é a base `--radius`.
+ * Valores negativos zeram os raios menores (o navegador limita o calc a 0).
+ */
 const RAIOS: Record<AparenciaCardapio["cantos"], Record<string, string>> = {
-  retos: {
-    "--radius-xl": "0.25rem",
-    "--radius-2xl": "0.375rem",
-    "--radius-3xl": "0.5rem",
-  },
+  retos: { "--radius": "-4px" },
   suave: {},
-  arredondado: {
-    "--radius-xl": "1rem",
-    "--radius-2xl": "1.5rem",
-    "--radius-3xl": "2rem",
-  },
+  arredondado: { "--radius": "1rem" },
+};
+
+/** Fonte dos títulos do cardápio: serifa (clássicos) ou a mesma do texto (modernos). */
+const FONTE_TITULOS: Record<AparenciaCardapio["titulos"], string> = {
+  classica: '"Fraunces", Georgia, serif',
+  moderna: '"Inter", ui-sans-serif, system-ui, sans-serif',
 };
 
 export type Tema = { estilo: CSSProperties; classe: string };
@@ -124,6 +127,8 @@ export function temaDoCardapio(a: AparenciaCardapio | null | undefined): Tema {
     "--cd-sobre": textoSobre(primaria),
     "--cd-sobre-destaque": textoSobre(destaque),
     "--cd-destaque": destaque,
+    // O painel usa Inter nos títulos; o cardápio segue a escolha da empresa.
+    "--fonte-titulos": FONTE_TITULOS[a?.titulos ?? "classica"],
     // Texto na cor da marca: acompanha a empresa sem perder a leitura sobre o cartão.
     "--cd-marca": legivelSobre(primaria, cartao),
     "--purple-900": misturar(primaria, "#000000", 0.28),

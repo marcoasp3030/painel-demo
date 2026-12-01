@@ -697,7 +697,9 @@ function avisarPasso(
 ) {
   const rotulo = (ROTULO_STATUS[status as StatusPedido] ?? status).toLowerCase();
   toast.success(`Pedido #${numero}: ${rotulo}.`, {
-    duration: 10_000,
+    duration: 20_000,
+    // X para fechar: quem não precisa desfazer não espera o aviso sumir.
+    closeButton: true,
     ...(podeDesfazer(status)
       ? { action: { label: "Desfazer", onClick: () => void desfazer(numero, status) } }
       : {}),
@@ -1251,6 +1253,7 @@ function Detalhe({
     setMotivo("");
     setPrevisao("");
     setErro(null);
+    setConfirmarVolta(false);
   }, [numero]);
   useEffect(() => {
     onCongelar(devePausarAtualizacaoLista({ dialogoStatus: Boolean(acao), ocupado }));
@@ -1267,6 +1270,7 @@ function Detalhe({
   });
   const reenviarFn = useServerFn(avisos);
   const desfazer = useVoltarPedido(ctx);
+  const [confirmarVolta, setConfirmarVolta] = useState(false);
   async function reenviar(status: string, incerto: boolean) {
     if (
       !numero ||
@@ -1523,16 +1527,21 @@ function Detalhe({
                     <dt>Subtotal</dt>
                     <dd>{reais(pedido.subtotal)}</dd>
                   </div>
-                  <div className="flex justify-between">
-                    <dt>Taxa de entrega</dt>
-                    <dd>
-                      {pedido.frete_gratis
-                        ? "Grátis"
-                        : pedido.taxa_origem === "a_confirmar"
-                          ? "A confirmar com o cliente"
-                          : reais(pedido.taxa_entrega)}
-                    </dd>
-                  </div>
+                  {/* Retirada não tem taxa: a linha só aparece na entrega. */}
+                  {pedido.modalidade === "delivery" ? (
+                    <div className="flex justify-between">
+                      <dt>Taxa de entrega</dt>
+                      <dd>
+                        {pedido.frete_gratis
+                          ? "Grátis"
+                          : pedido.taxa_origem === "a_confirmar"
+                            ? "A confirmar com o cliente"
+                            : pedido.taxa_entrega === null || pedido.taxa_entrega === undefined
+                              ? "A confirmar"
+                              : reais(pedido.taxa_entrega)}
+                      </dd>
+                    </div>
+                  ) : null}
                   <div className="flex justify-between text-base font-semibold text-ink-700">
                     <dt>Total</dt>
                     <dd>{reais(pedido.total)}</dd>
@@ -1595,6 +1604,61 @@ function Detalhe({
 
         {pedido ? (
           <footer className="space-y-2 border-t border-base-200 bg-card px-5 py-3">
+            {pedido?.voltar_para && !acao ? (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+                {confirmarVolta ? (
+                  <div className="space-y-2">
+                    <p>
+                      Voltar o pedido para <b>{ROTULO_STATUS[pedido.voltar_para].toLowerCase()}</b>?
+                      Se o aviso ao cliente ainda não saiu, ele é cancelado.
+                    </p>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1 bg-card"
+                        disabled={ocupado}
+                        onClick={() => setConfirmarVolta(false)}
+                      >
+                        Cancelar
+                      </Button>
+                      <Button
+                        size="sm"
+                        className="flex-1"
+                        disabled={ocupado}
+                        onClick={async () => {
+                          setOcupado(true);
+                          try {
+                            await desfazer(pedido.numero, pedido.status);
+                            await q.refetch();
+                          } finally {
+                            setOcupado(false);
+                            setConfirmarVolta(false);
+                          }
+                        }}
+                      >
+                        <Undo2 className="size-3.5" aria-hidden />
+                        {ocupado ? "Voltando…" : "Voltar status"}
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2">
+                    <span>Mudou o status por engano?</span>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 shrink-0 bg-card"
+                      title="Vale até 1 hora depois da mudança."
+                      onClick={() => setConfirmarVolta(true)}
+                    >
+                      <Undo2 className="size-3.5" aria-hidden /> Voltar para{" "}
+                      {ROTULO_STATUS[pedido.voltar_para].toLowerCase()}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : null}
             {escolhida && (escolhida.motivo || escolhida.previsao) ? (
               <form
                 className="space-y-2"
@@ -1703,27 +1767,6 @@ function Detalhe({
                 Pedido encerrado, sem próximos passos.
               </p>
             )}
-            {pedido?.voltar_para && !acao ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="w-full text-ink-700"
-                disabled={ocupado}
-                title="Para corrigir um clique errado. Vale até 1 hora depois do passo."
-                onClick={async () => {
-                  setOcupado(true);
-                  try {
-                    await desfazer(pedido.numero, pedido.status);
-                    await q.refetch();
-                  } finally {
-                    setOcupado(false);
-                  }
-                }}
-              >
-                <Undo2 className="size-3.5" aria-hidden /> Voltar para{" "}
-                {ROTULO_STATUS[pedido.voltar_para].toLowerCase()}
-              </Button>
-            ) : null}
             {erro ? (
               <p role="alert" className="text-sm text-destructive">
                 {erro}

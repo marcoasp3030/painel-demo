@@ -22,23 +22,31 @@ import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminTenantIdRouteImport } from './routes/_authenticated/admin/$tenantId'
 import { Route as AuthenticatedAdminConfiguracoesRouteImport } from './routes/_authenticated/admin/configuracoes'
+import { Route as AuthenticatedIa99foodRouteImport } from './routes/_authenticated/ia/99food'
 import { Route as AuthenticatedIaCanaisRouteImport } from './routes/_authenticated/ia/canais'
 import { Route as AuthenticatedIaCardapioRouteImport } from './routes/_authenticated/ia/cardapio'
 import { Route as AuthenticatedIaChavesRouteImport } from './routes/_authenticated/ia/chaves'
 import { Route as AuthenticatedIaChavesFormularioRouteImport } from './routes/_authenticated/ia/chaves-formulario'
 import { Route as AuthenticatedIaConversasRouteImport } from './routes/_authenticated/ia/conversas'
 import { Route as AuthenticatedIaDocumentosRouteImport } from './routes/_authenticated/ia/documentos'
+import { Route as AuthenticatedIaIfoodRouteImport } from './routes/_authenticated/ia/ifood'
+import { Route as AuthenticatedIaIfoodFinanceiroRouteImport } from './routes/_authenticated/ia/ifood-financeiro'
 import { Route as AuthenticatedIaModelosRouteImport } from './routes/_authenticated/ia/modelos'
 import { Route as AuthenticatedIaOperacaoRouteImport } from './routes/_authenticated/ia/operacao'
 import { Route as AuthenticatedIaPedidosRouteImport } from './routes/_authenticated/ia/pedidos'
+import { Route as AuthenticatedIaPedidos99foodRouteImport } from './routes/_authenticated/ia/pedidos-99food'
+import { Route as AuthenticatedIaPedidosIfoodRouteImport } from './routes/_authenticated/ia/pedidos-ifood'
 import { Route as AuthenticatedIaSimularRouteImport } from './routes/_authenticated/ia/simular'
 import { Route as AuthenticatedIaUnidadesRouteImport } from './routes/_authenticated/ia/unidades'
+import { Route as AuthenticatedIaVisaoVendasRouteImport } from './routes/_authenticated/ia/visao-vendas'
 import { Route as AuthenticatedIaWebhooksSaidaRouteImport } from './routes/_authenticated/ia/webhooks-saida'
 import { Route as AuthenticatedIaAgentesIndexRouteImport } from './routes/_authenticated/ia/agentes.index'
 import { Route as AuthenticatedIaAgentesAgenteIdRouteImport } from './routes/_authenticated/ia/agentes.$agenteId'
+import { Route as AuthenticatedIaConfiguracoes99foodRouteImport } from './routes/_authenticated/ia/configuracoes.99food'
 import { Route as AuthenticatedIaConfiguracoesAparenciaRouteImport } from './routes/_authenticated/ia/configuracoes.aparencia'
 import { Route as AuthenticatedIaConfiguracoesAvisosRouteImport } from './routes/_authenticated/ia/configuracoes.avisos'
 import { Route as AuthenticatedIaConfiguracoesComportamentoRouteImport } from './routes/_authenticated/ia/configuracoes.comportamento'
+import { Route as AuthenticatedIaConfiguracoesIfoodRouteImport } from './routes/_authenticated/ia/configuracoes.ifood'
 import { Route as AuthenticatedIaEmpresasIndexRouteImport } from './routes/_authenticated/ia/empresas.index'
 import { Route as AuthenticatedIaEmpresasNovaRouteImport } from './routes/_authenticated/ia/empresas.nova'
 import { Route as AuthenticatedIaGestaoAlteracoesRouteImport } from './routes/_authenticated/ia/gestao.alteracoes'
@@ -113,6 +121,11 @@ const AuthenticatedAdminConfiguracoesRoute =
     path: '/configuracoes',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedIa99foodRoute = AuthenticatedIa99foodRouteImport.update({
+  id: '/ia/99food',
+  path: '/ia/99food',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedIaCanaisRoute = AuthenticatedIaCanaisRouteImport.update({
   id: '/ia/canais',
   path: '/ia/canais',
@@ -146,6 +159,17 @@ const AuthenticatedIaDocumentosRoute =
     path: '/ia/documentos',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedIaIfoodRoute = AuthenticatedIaIfoodRouteImport.update({
+  id: '/ia/ifood',
+  path: '/ia/ifood',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedIaIfoodFinanceiroRoute =
+  AuthenticatedIaIfoodFinanceiroRouteImport.update({
+    id: '/ia/ifood-financeiro',
+    path: '/ia/ifood-financeiro',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedIaModelosRoute = AuthenticatedIaModelosRouteImport.update({
   id: '/ia/modelos',
   path: '/ia/modelos',
@@ -161,6 +185,18 @@ const AuthenticatedIaPedidosRoute = AuthenticatedIaPedidosRouteImport.update({
   path: '/ia/pedidos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedIaPedidos99foodRoute =
+  AuthenticatedIaPedidos99foodRouteImport.update({
+    id: '/ia/pedidos-99food',
+    path: '/ia/pedidos-99food',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedIaPedidosIfoodRoute =
+  AuthenticatedIaPedidosIfoodRouteImport.update({
+    id: '/ia/pedidos-ifood',
+    path: '/ia/pedidos-ifood',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedIaSimularRoute = AuthenticatedIaSimularRouteImport.update({
   id: '/ia/simular',
   path: '/ia/simular',
@@ -171,6 +207,12 @@ const AuthenticatedIaUnidadesRoute = AuthenticatedIaUnidadesRouteImport.update({
   path: '/ia/unidades',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedIaVisaoVendasRoute =
+  AuthenticatedIaVisaoVendasRouteImport.update({
+    id: '/ia/visao-vendas',
+    path: '/ia/visao-vendas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedIaWebhooksSaidaRoute =
   AuthenticatedIaWebhooksSaidaRouteImport.update({
     id: '/ia/webhooks-saida',
@@ -189,6 +231,12 @@ const AuthenticatedIaAgentesAgenteIdRoute =
     path: '/ia/agentes/$agenteId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedIaConfiguracoes99foodRoute =
+  AuthenticatedIaConfiguracoes99foodRouteImport.update({
+    id: '/ia/configuracoes/99food',
+    path: '/ia/configuracoes/99food',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedIaConfiguracoesAparenciaRoute =
   AuthenticatedIaConfiguracoesAparenciaRouteImport.update({
     id: '/ia/configuracoes/aparencia',
@@ -205,6 +253,12 @@ const AuthenticatedIaConfiguracoesComportamentoRoute =
   AuthenticatedIaConfiguracoesComportamentoRouteImport.update({
     id: '/ia/configuracoes/comportamento',
     path: '/ia/configuracoes/comportamento',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedIaConfiguracoesIfoodRoute =
+  AuthenticatedIaConfiguracoesIfoodRouteImport.update({
+    id: '/ia/configuracoes/ifood',
+    path: '/ia/configuracoes/ifood',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedIaEmpresasIndexRoute =
@@ -249,23 +303,31 @@ export interface FileRoutesByFullPath {
   '/painel': typeof AuthenticatedPainelRoute
   '/admin/$tenantId': typeof AuthenticatedAdminTenantIdRoute
   '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/ia/99food': typeof AuthenticatedIa99foodRoute
   '/ia/canais': typeof AuthenticatedIaCanaisRoute
   '/ia/cardapio': typeof AuthenticatedIaCardapioRoute
   '/ia/chaves': typeof AuthenticatedIaChavesRoute
   '/ia/chaves-formulario': typeof AuthenticatedIaChavesFormularioRoute
   '/ia/conversas': typeof AuthenticatedIaConversasRoute
   '/ia/documentos': typeof AuthenticatedIaDocumentosRoute
+  '/ia/ifood': typeof AuthenticatedIaIfoodRoute
+  '/ia/ifood-financeiro': typeof AuthenticatedIaIfoodFinanceiroRoute
   '/ia/modelos': typeof AuthenticatedIaModelosRoute
   '/ia/operacao': typeof AuthenticatedIaOperacaoRoute
   '/ia/pedidos': typeof AuthenticatedIaPedidosRoute
+  '/ia/pedidos-99food': typeof AuthenticatedIaPedidos99foodRoute
+  '/ia/pedidos-ifood': typeof AuthenticatedIaPedidosIfoodRoute
   '/ia/simular': typeof AuthenticatedIaSimularRoute
   '/ia/unidades': typeof AuthenticatedIaUnidadesRoute
+  '/ia/visao-vendas': typeof AuthenticatedIaVisaoVendasRoute
   '/ia/webhooks-saida': typeof AuthenticatedIaWebhooksSaidaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/ia/agentes/$agenteId': typeof AuthenticatedIaAgentesAgenteIdRoute
+  '/ia/configuracoes/99food': typeof AuthenticatedIaConfiguracoes99foodRoute
   '/ia/configuracoes/aparencia': typeof AuthenticatedIaConfiguracoesAparenciaRoute
   '/ia/configuracoes/avisos': typeof AuthenticatedIaConfiguracoesAvisosRoute
   '/ia/configuracoes/comportamento': typeof AuthenticatedIaConfiguracoesComportamentoRoute
+  '/ia/configuracoes/ifood': typeof AuthenticatedIaConfiguracoesIfoodRoute
   '/ia/empresas/nova': typeof AuthenticatedIaEmpresasNovaRoute
   '/ia/gestao/alteracoes': typeof AuthenticatedIaGestaoAlteracoesRoute
   '/api/public/cardapio-imagem/$id': typeof ApiPublicCardapioImagemIdRoute
@@ -284,23 +346,31 @@ export interface FileRoutesByTo {
   '/painel': typeof AuthenticatedPainelRoute
   '/admin/$tenantId': typeof AuthenticatedAdminTenantIdRoute
   '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/ia/99food': typeof AuthenticatedIa99foodRoute
   '/ia/canais': typeof AuthenticatedIaCanaisRoute
   '/ia/cardapio': typeof AuthenticatedIaCardapioRoute
   '/ia/chaves': typeof AuthenticatedIaChavesRoute
   '/ia/chaves-formulario': typeof AuthenticatedIaChavesFormularioRoute
   '/ia/conversas': typeof AuthenticatedIaConversasRoute
   '/ia/documentos': typeof AuthenticatedIaDocumentosRoute
+  '/ia/ifood': typeof AuthenticatedIaIfoodRoute
+  '/ia/ifood-financeiro': typeof AuthenticatedIaIfoodFinanceiroRoute
   '/ia/modelos': typeof AuthenticatedIaModelosRoute
   '/ia/operacao': typeof AuthenticatedIaOperacaoRoute
   '/ia/pedidos': typeof AuthenticatedIaPedidosRoute
+  '/ia/pedidos-99food': typeof AuthenticatedIaPedidos99foodRoute
+  '/ia/pedidos-ifood': typeof AuthenticatedIaPedidosIfoodRoute
   '/ia/simular': typeof AuthenticatedIaSimularRoute
   '/ia/unidades': typeof AuthenticatedIaUnidadesRoute
+  '/ia/visao-vendas': typeof AuthenticatedIaVisaoVendasRoute
   '/ia/webhooks-saida': typeof AuthenticatedIaWebhooksSaidaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/ia/agentes/$agenteId': typeof AuthenticatedIaAgentesAgenteIdRoute
+  '/ia/configuracoes/99food': typeof AuthenticatedIaConfiguracoes99foodRoute
   '/ia/configuracoes/aparencia': typeof AuthenticatedIaConfiguracoesAparenciaRoute
   '/ia/configuracoes/avisos': typeof AuthenticatedIaConfiguracoesAvisosRoute
   '/ia/configuracoes/comportamento': typeof AuthenticatedIaConfiguracoesComportamentoRoute
+  '/ia/configuracoes/ifood': typeof AuthenticatedIaConfiguracoesIfoodRoute
   '/ia/empresas/nova': typeof AuthenticatedIaEmpresasNovaRoute
   '/ia/gestao/alteracoes': typeof AuthenticatedIaGestaoAlteracoesRoute
   '/api/public/cardapio-imagem/$id': typeof ApiPublicCardapioImagemIdRoute
@@ -322,23 +392,31 @@ export interface FileRoutesById {
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/admin/$tenantId': typeof AuthenticatedAdminTenantIdRoute
   '/_authenticated/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/_authenticated/ia/99food': typeof AuthenticatedIa99foodRoute
   '/_authenticated/ia/canais': typeof AuthenticatedIaCanaisRoute
   '/_authenticated/ia/cardapio': typeof AuthenticatedIaCardapioRoute
   '/_authenticated/ia/chaves': typeof AuthenticatedIaChavesRoute
   '/_authenticated/ia/chaves-formulario': typeof AuthenticatedIaChavesFormularioRoute
   '/_authenticated/ia/conversas': typeof AuthenticatedIaConversasRoute
   '/_authenticated/ia/documentos': typeof AuthenticatedIaDocumentosRoute
+  '/_authenticated/ia/ifood': typeof AuthenticatedIaIfoodRoute
+  '/_authenticated/ia/ifood-financeiro': typeof AuthenticatedIaIfoodFinanceiroRoute
   '/_authenticated/ia/modelos': typeof AuthenticatedIaModelosRoute
   '/_authenticated/ia/operacao': typeof AuthenticatedIaOperacaoRoute
   '/_authenticated/ia/pedidos': typeof AuthenticatedIaPedidosRoute
+  '/_authenticated/ia/pedidos-99food': typeof AuthenticatedIaPedidos99foodRoute
+  '/_authenticated/ia/pedidos-ifood': typeof AuthenticatedIaPedidosIfoodRoute
   '/_authenticated/ia/simular': typeof AuthenticatedIaSimularRoute
   '/_authenticated/ia/unidades': typeof AuthenticatedIaUnidadesRoute
+  '/_authenticated/ia/visao-vendas': typeof AuthenticatedIaVisaoVendasRoute
   '/_authenticated/ia/webhooks-saida': typeof AuthenticatedIaWebhooksSaidaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/ia/agentes/$agenteId': typeof AuthenticatedIaAgentesAgenteIdRoute
+  '/_authenticated/ia/configuracoes/99food': typeof AuthenticatedIaConfiguracoes99foodRoute
   '/_authenticated/ia/configuracoes/aparencia': typeof AuthenticatedIaConfiguracoesAparenciaRoute
   '/_authenticated/ia/configuracoes/avisos': typeof AuthenticatedIaConfiguracoesAvisosRoute
   '/_authenticated/ia/configuracoes/comportamento': typeof AuthenticatedIaConfiguracoesComportamentoRoute
+  '/_authenticated/ia/configuracoes/ifood': typeof AuthenticatedIaConfiguracoesIfoodRoute
   '/_authenticated/ia/empresas/nova': typeof AuthenticatedIaEmpresasNovaRoute
   '/_authenticated/ia/gestao/alteracoes': typeof AuthenticatedIaGestaoAlteracoesRoute
   '/api/public/cardapio-imagem/$id': typeof ApiPublicCardapioImagemIdRoute
@@ -360,23 +438,31 @@ export interface FileRouteTypes {
     | '/painel'
     | '/admin/$tenantId'
     | '/admin/configuracoes'
+    | '/ia/99food'
     | '/ia/canais'
     | '/ia/cardapio'
     | '/ia/chaves'
     | '/ia/chaves-formulario'
     | '/ia/conversas'
     | '/ia/documentos'
+    | '/ia/ifood'
+    | '/ia/ifood-financeiro'
     | '/ia/modelos'
     | '/ia/operacao'
     | '/ia/pedidos'
+    | '/ia/pedidos-99food'
+    | '/ia/pedidos-ifood'
     | '/ia/simular'
     | '/ia/unidades'
+    | '/ia/visao-vendas'
     | '/ia/webhooks-saida'
     | '/admin/'
     | '/ia/agentes/$agenteId'
+    | '/ia/configuracoes/99food'
     | '/ia/configuracoes/aparencia'
     | '/ia/configuracoes/avisos'
     | '/ia/configuracoes/comportamento'
+    | '/ia/configuracoes/ifood'
     | '/ia/empresas/nova'
     | '/ia/gestao/alteracoes'
     | '/api/public/cardapio-imagem/$id'
@@ -395,23 +481,31 @@ export interface FileRouteTypes {
     | '/painel'
     | '/admin/$tenantId'
     | '/admin/configuracoes'
+    | '/ia/99food'
     | '/ia/canais'
     | '/ia/cardapio'
     | '/ia/chaves'
     | '/ia/chaves-formulario'
     | '/ia/conversas'
     | '/ia/documentos'
+    | '/ia/ifood'
+    | '/ia/ifood-financeiro'
     | '/ia/modelos'
     | '/ia/operacao'
     | '/ia/pedidos'
+    | '/ia/pedidos-99food'
+    | '/ia/pedidos-ifood'
     | '/ia/simular'
     | '/ia/unidades'
+    | '/ia/visao-vendas'
     | '/ia/webhooks-saida'
     | '/admin'
     | '/ia/agentes/$agenteId'
+    | '/ia/configuracoes/99food'
     | '/ia/configuracoes/aparencia'
     | '/ia/configuracoes/avisos'
     | '/ia/configuracoes/comportamento'
+    | '/ia/configuracoes/ifood'
     | '/ia/empresas/nova'
     | '/ia/gestao/alteracoes'
     | '/api/public/cardapio-imagem/$id'
@@ -432,23 +526,31 @@ export interface FileRouteTypes {
     | '/_authenticated/painel'
     | '/_authenticated/admin/$tenantId'
     | '/_authenticated/admin/configuracoes'
+    | '/_authenticated/ia/99food'
     | '/_authenticated/ia/canais'
     | '/_authenticated/ia/cardapio'
     | '/_authenticated/ia/chaves'
     | '/_authenticated/ia/chaves-formulario'
     | '/_authenticated/ia/conversas'
     | '/_authenticated/ia/documentos'
+    | '/_authenticated/ia/ifood'
+    | '/_authenticated/ia/ifood-financeiro'
     | '/_authenticated/ia/modelos'
     | '/_authenticated/ia/operacao'
     | '/_authenticated/ia/pedidos'
+    | '/_authenticated/ia/pedidos-99food'
+    | '/_authenticated/ia/pedidos-ifood'
     | '/_authenticated/ia/simular'
     | '/_authenticated/ia/unidades'
+    | '/_authenticated/ia/visao-vendas'
     | '/_authenticated/ia/webhooks-saida'
     | '/_authenticated/admin/'
     | '/_authenticated/ia/agentes/$agenteId'
+    | '/_authenticated/ia/configuracoes/99food'
     | '/_authenticated/ia/configuracoes/aparencia'
     | '/_authenticated/ia/configuracoes/avisos'
     | '/_authenticated/ia/configuracoes/comportamento'
+    | '/_authenticated/ia/configuracoes/ifood'
     | '/_authenticated/ia/empresas/nova'
     | '/_authenticated/ia/gestao/alteracoes'
     | '/api/public/cardapio-imagem/$id'
@@ -558,6 +660,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminConfiguracoesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/ia/99food': {
+      id: '/_authenticated/ia/99food'
+      path: '/ia/99food'
+      fullPath: '/ia/99food'
+      preLoaderRoute: typeof AuthenticatedIa99foodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ia/canais': {
       id: '/_authenticated/ia/canais'
       path: '/ia/canais'
@@ -600,6 +709,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIaDocumentosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ia/ifood': {
+      id: '/_authenticated/ia/ifood'
+      path: '/ia/ifood'
+      fullPath: '/ia/ifood'
+      preLoaderRoute: typeof AuthenticatedIaIfoodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ia/ifood-financeiro': {
+      id: '/_authenticated/ia/ifood-financeiro'
+      path: '/ia/ifood-financeiro'
+      fullPath: '/ia/ifood-financeiro'
+      preLoaderRoute: typeof AuthenticatedIaIfoodFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ia/modelos': {
       id: '/_authenticated/ia/modelos'
       path: '/ia/modelos'
@@ -621,6 +744,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIaPedidosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ia/pedidos-99food': {
+      id: '/_authenticated/ia/pedidos-99food'
+      path: '/ia/pedidos-99food'
+      fullPath: '/ia/pedidos-99food'
+      preLoaderRoute: typeof AuthenticatedIaPedidos99foodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ia/pedidos-ifood': {
+      id: '/_authenticated/ia/pedidos-ifood'
+      path: '/ia/pedidos-ifood'
+      fullPath: '/ia/pedidos-ifood'
+      preLoaderRoute: typeof AuthenticatedIaPedidosIfoodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ia/simular': {
       id: '/_authenticated/ia/simular'
       path: '/ia/simular'
@@ -633,6 +770,13 @@ declare module '@tanstack/react-router' {
       path: '/ia/unidades'
       fullPath: '/ia/unidades'
       preLoaderRoute: typeof AuthenticatedIaUnidadesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ia/visao-vendas': {
+      id: '/_authenticated/ia/visao-vendas'
+      path: '/ia/visao-vendas'
+      fullPath: '/ia/visao-vendas'
+      preLoaderRoute: typeof AuthenticatedIaVisaoVendasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/ia/webhooks-saida': {
@@ -656,6 +800,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIaAgentesAgenteIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ia/configuracoes/99food': {
+      id: '/_authenticated/ia/configuracoes/99food'
+      path: '/ia/configuracoes/99food'
+      fullPath: '/ia/configuracoes/99food'
+      preLoaderRoute: typeof AuthenticatedIaConfiguracoes99foodRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ia/configuracoes/aparencia': {
       id: '/_authenticated/ia/configuracoes/aparencia'
       path: '/ia/configuracoes/aparencia'
@@ -675,6 +826,13 @@ declare module '@tanstack/react-router' {
       path: '/ia/configuracoes/comportamento'
       fullPath: '/ia/configuracoes/comportamento'
       preLoaderRoute: typeof AuthenticatedIaConfiguracoesComportamentoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ia/configuracoes/ifood': {
+      id: '/_authenticated/ia/configuracoes/ifood'
+      path: '/ia/configuracoes/ifood'
+      fullPath: '/ia/configuracoes/ifood'
+      preLoaderRoute: typeof AuthenticatedIaConfiguracoesIfoodRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/ia/empresas/': {
@@ -741,22 +899,30 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIfoodDebugRoute: typeof AuthenticatedIfoodDebugRoute
   AuthenticatedIntegracoesRoute: typeof AuthenticatedIntegracoesRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedIa99foodRoute: typeof AuthenticatedIa99foodRoute
   AuthenticatedIaCanaisRoute: typeof AuthenticatedIaCanaisRoute
   AuthenticatedIaCardapioRoute: typeof AuthenticatedIaCardapioRoute
   AuthenticatedIaChavesRoute: typeof AuthenticatedIaChavesRoute
   AuthenticatedIaChavesFormularioRoute: typeof AuthenticatedIaChavesFormularioRoute
   AuthenticatedIaConversasRoute: typeof AuthenticatedIaConversasRoute
   AuthenticatedIaDocumentosRoute: typeof AuthenticatedIaDocumentosRoute
+  AuthenticatedIaIfoodRoute: typeof AuthenticatedIaIfoodRoute
+  AuthenticatedIaIfoodFinanceiroRoute: typeof AuthenticatedIaIfoodFinanceiroRoute
   AuthenticatedIaModelosRoute: typeof AuthenticatedIaModelosRoute
   AuthenticatedIaOperacaoRoute: typeof AuthenticatedIaOperacaoRoute
   AuthenticatedIaPedidosRoute: typeof AuthenticatedIaPedidosRoute
+  AuthenticatedIaPedidos99foodRoute: typeof AuthenticatedIaPedidos99foodRoute
+  AuthenticatedIaPedidosIfoodRoute: typeof AuthenticatedIaPedidosIfoodRoute
   AuthenticatedIaSimularRoute: typeof AuthenticatedIaSimularRoute
   AuthenticatedIaUnidadesRoute: typeof AuthenticatedIaUnidadesRoute
+  AuthenticatedIaVisaoVendasRoute: typeof AuthenticatedIaVisaoVendasRoute
   AuthenticatedIaWebhooksSaidaRoute: typeof AuthenticatedIaWebhooksSaidaRoute
   AuthenticatedIaAgentesAgenteIdRoute: typeof AuthenticatedIaAgentesAgenteIdRoute
+  AuthenticatedIaConfiguracoes99foodRoute: typeof AuthenticatedIaConfiguracoes99foodRoute
   AuthenticatedIaConfiguracoesAparenciaRoute: typeof AuthenticatedIaConfiguracoesAparenciaRoute
   AuthenticatedIaConfiguracoesAvisosRoute: typeof AuthenticatedIaConfiguracoesAvisosRoute
   AuthenticatedIaConfiguracoesComportamentoRoute: typeof AuthenticatedIaConfiguracoesComportamentoRoute
+  AuthenticatedIaConfiguracoesIfoodRoute: typeof AuthenticatedIaConfiguracoesIfoodRoute
   AuthenticatedIaEmpresasNovaRoute: typeof AuthenticatedIaEmpresasNovaRoute
   AuthenticatedIaGestaoAlteracoesRoute: typeof AuthenticatedIaGestaoAlteracoesRoute
   AuthenticatedIaAgentesIndexRoute: typeof AuthenticatedIaAgentesIndexRoute
@@ -771,25 +937,35 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIfoodDebugRoute: AuthenticatedIfoodDebugRoute,
   AuthenticatedIntegracoesRoute: AuthenticatedIntegracoesRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedIa99foodRoute: AuthenticatedIa99foodRoute,
   AuthenticatedIaCanaisRoute: AuthenticatedIaCanaisRoute,
   AuthenticatedIaCardapioRoute: AuthenticatedIaCardapioRoute,
   AuthenticatedIaChavesRoute: AuthenticatedIaChavesRoute,
   AuthenticatedIaChavesFormularioRoute: AuthenticatedIaChavesFormularioRoute,
   AuthenticatedIaConversasRoute: AuthenticatedIaConversasRoute,
   AuthenticatedIaDocumentosRoute: AuthenticatedIaDocumentosRoute,
+  AuthenticatedIaIfoodRoute: AuthenticatedIaIfoodRoute,
+  AuthenticatedIaIfoodFinanceiroRoute: AuthenticatedIaIfoodFinanceiroRoute,
   AuthenticatedIaModelosRoute: AuthenticatedIaModelosRoute,
   AuthenticatedIaOperacaoRoute: AuthenticatedIaOperacaoRoute,
   AuthenticatedIaPedidosRoute: AuthenticatedIaPedidosRoute,
+  AuthenticatedIaPedidos99foodRoute: AuthenticatedIaPedidos99foodRoute,
+  AuthenticatedIaPedidosIfoodRoute: AuthenticatedIaPedidosIfoodRoute,
   AuthenticatedIaSimularRoute: AuthenticatedIaSimularRoute,
   AuthenticatedIaUnidadesRoute: AuthenticatedIaUnidadesRoute,
+  AuthenticatedIaVisaoVendasRoute: AuthenticatedIaVisaoVendasRoute,
   AuthenticatedIaWebhooksSaidaRoute: AuthenticatedIaWebhooksSaidaRoute,
   AuthenticatedIaAgentesAgenteIdRoute: AuthenticatedIaAgentesAgenteIdRoute,
+  AuthenticatedIaConfiguracoes99foodRoute:
+    AuthenticatedIaConfiguracoes99foodRoute,
   AuthenticatedIaConfiguracoesAparenciaRoute:
     AuthenticatedIaConfiguracoesAparenciaRoute,
   AuthenticatedIaConfiguracoesAvisosRoute:
     AuthenticatedIaConfiguracoesAvisosRoute,
   AuthenticatedIaConfiguracoesComportamentoRoute:
     AuthenticatedIaConfiguracoesComportamentoRoute,
+  AuthenticatedIaConfiguracoesIfoodRoute:
+    AuthenticatedIaConfiguracoesIfoodRoute,
   AuthenticatedIaEmpresasNovaRoute: AuthenticatedIaEmpresasNovaRoute,
   AuthenticatedIaGestaoAlteracoesRoute: AuthenticatedIaGestaoAlteracoesRoute,
   AuthenticatedIaAgentesIndexRoute: AuthenticatedIaAgentesIndexRoute,

@@ -7,7 +7,8 @@
 /*
  * Luxtia Design System
  * Zona A (conteúdo) base clara · Zona B (marca) roxo âncora · Zona C ouro (teto ~5%)
- * Fraunces para títulos/marca · Inter para UI
+ * Design system Skyone Studio (02/12/2026): paleta marinho/azul e Inter no painel.
+ * O cardápio público mantém a aparência da empresa (cores e --fonte-titulos no próprio estilo).
  */
 
 @theme inline {
@@ -18,7 +19,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: var(--fonte-titulos);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -80,80 +81,82 @@
 
 :root {
   --radius: 0.5rem;
+  /* Títulos em Inter (design system Skyone). O cardápio público define --fonte-titulos no próprio estilo. */
+  --fonte-titulos: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --purple-900: #241b2e;
-  --purple-800: #2e2340;
-  --purple-700: #3a2c52;
-  --purple-600: #4a3a66;
-  --purple-500: #5d4a7e;
-  --purple-400: #7a6699;
-  --purple-300: #a594bd;
-  --purple-200: #cfc4db;
-  --purple-100: #e9e2f0;
-  --purple-50: #f5f1f9;
+  --purple-900: #000b62;
+  --purple-800: #0a1680;
+  --purple-700: #13239d;
+  --purple-600: #0e1eb8;
+  --purple-500: #0512d2;
+  --purple-400: #4a55e0;
+  --purple-300: #8c94ec;
+  --purple-200: #c5cbf6;
+  --purple-100: #e9f4ff;
+  --purple-50: #f4f8ff;
   --gold-700: #8a6d24;
   --gold-500: #c9a24b;
   --gold-300: #e3c889;
-  --base-50: #faf9f7;
-  --base-100: #f4f2ee;
-  --base-200: #e8e4de;
-  --ink-900: #1a1520;
-  --ink-700: #3d3548;
-  --ink-500: #6b6275;
-  --ink-300: #b5aebc;
-  --success: #2f6b4f;
+  --base-50: #f4f1f2;
+  --base-100: #efecee;
+  --base-200: #e6e6eb;
+  --ink-900: #302f30;
+  --ink-700: #302f30;
+  --ink-500: #616161;
+  --ink-300: #9a999b;
+  --success: #1f6b43;
   --success-foreground: #faf9f7;
-  --success-soft: #e7f1ea;
+  --success-soft: #eefef4;
 
-  --background: #faf9f7;
-  --foreground: #1a1520;
+  --background: #f4f1f2;
+  --foreground: #302f30;
   --card: #ffffff;
-  --card-foreground: #1a1520;
+  --card-foreground: #302f30;
   --popover: #ffffff;
-  --popover-foreground: #1a1520;
-  --primary: #2e2340;
-  --primary-foreground: #faf9f7;
-  --secondary: #f4f2ee;
-  --secondary-foreground: #2e2340;
-  --muted: #f4f2ee;
-  --muted-foreground: #6b6275;
-  --accent: #f5f1f9;
-  --accent-foreground: #3a2c52;
+  --popover-foreground: #302f30;
+  --primary: #0512d2;
+  --primary-foreground: #ffffff;
+  --secondary: #efecee;
+  --secondary-foreground: #000b62;
+  --muted: #efecee;
+  --muted-foreground: #616161;
+  --accent: #e9f4ff;
+  --accent-foreground: #0512d2;
   --destructive: #8f2f2f;
   --destructive-foreground: #faf9f7;
-  --border: #e8e4de;
-  --input: #e8e4de;
-  --ring: #5d4a7e;
-  --chart-1: #4a3a66;
-  --chart-2: #7a6699;
-  --chart-3: #c9a24b;
-  --chart-4: #a594bd;
-  --chart-5: #3d3548;
-  --sidebar: #2e2340;
-  --sidebar-foreground: #cfc4db;
-  --sidebar-primary: #c9a24b;
-  --sidebar-primary-foreground: #241b2e;
-  --sidebar-accent: #3a2c52;
-  --sidebar-accent-foreground: #faf9f7;
+  --border: #e6e6eb;
+  --input: #e6e6eb;
+  --ring: #0512d2;
+  --chart-1: #0512d2;
+  --chart-2: #13239d;
+  --chart-3: #a463c0;
+  --chart-4: #8c94ec;
+  --chart-5: #000b62;
+  --sidebar: #000b62;
+  --sidebar-foreground: #c5cbf6;
+  --sidebar-primary: #e9f4ff;
+  --sidebar-primary-foreground: #000b62;
+  --sidebar-accent: #13239d;
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #7a6699;
+  --sidebar-ring: #4a55e0;
 }
 
 .dark {
-  --background: #241b2e;
-  --foreground: #faf9f7;
-  --card: #2e2340;
-  --card-foreground: #faf9f7;
-  --popover: #2e2340;
-  --popover-foreground: #faf9f7;
-  --primary: #cfc4db;
-  --primary-foreground: #241b2e;
-  --secondary: #3a2c52;
-  --secondary-foreground: #faf9f7;
-  --muted: #3a2c52;
-  --muted-foreground: #a594bd;
-  --accent: #3a2c52;
-  --accent-foreground: #faf9f7;
+  --background: #000b62;
+  --foreground: #f4f1f2;
+  --card: #0a1680;
+  --card-foreground: #f4f1f2;
+  --popover: #0a1680;
+  --popover-foreground: #f4f1f2;
+  --primary: #c5cbf6;
+  --primary-foreground: #000b62;
+  --secondary: #13239d;
+  --secondary-foreground: #f4f1f2;
+  --muted: #13239d;
+  --muted-foreground: #8c94ec;
+  --accent: #13239d;
+  --accent-foreground: #f4f1f2;
   --destructive: #c46b6b;
   --success: #6fb894;
   --success-foreground: #241b2e;
@@ -161,7 +164,7 @@
   --destructive-foreground: #faf9f7;
   --border: rgba(255, 255, 255, 0.12);
   --input: rgba(255, 255, 255, 0.16);
-  --ring: #7a6699;
+  --ring: #4a55e0;
 }
 
 @layer base {
@@ -251,11 +254,11 @@
   h2,
   h3,
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--fonte-titulos);
     font-variation-settings:
       "SOFT" 0,
       "WONK" 0;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
 }

@@ -31,6 +31,9 @@ import {
   X,
   type LucideIcon,
   Gauge,
+  ChartNoAxesCombined,
+  ShoppingBag,
+  Bike,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { obterAcessoGateway } from "@/lib/gateway.functions";
@@ -47,7 +50,7 @@ import {
   type ItemMenu,
 } from "@/lib/nav";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { LuxtiaWordmark } from "./Brand";
+import { LogoSkyone, MarcaLuxbrain, SimboloLuxbrain, SimboloSkyone } from "./Brand";
 import { ContadorPedidos } from "./ContadorPedidos";
 
 const ICONES: Record<IconeMenu, LucideIcon> = {
@@ -72,6 +75,9 @@ const ICONES: Record<IconeMenu, LucideIcon> = {
   comportamento: SlidersHorizontal,
   formulario: FileKey2,
   aparencia: Palette,
+  vendas: ChartNoAxesCombined,
+  ifood: ShoppingBag,
+  food99: Bike,
 };
 
 const CHAVE_EMPRESA = "luxtia:gateway-empresa";
@@ -262,16 +268,9 @@ export function AppShell({
           <div
             className={`flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 ${recolhido ? "lg:justify-center lg:px-0" : ""}`}
           >
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-purple-900 font-display text-base text-gold-500">
-                L
-              </span>
-              <div className={`min-w-0 leading-tight ${textoMenu}`}>
-                <LuxtiaWordmark />
-                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-purple-300">
-                  {context}
-                </p>
-              </div>
+            <div className="flex min-w-0 items-center px-1">
+              <LogoSkyone className={`h-6 ${recolhido ? "lg:hidden" : ""}`} />
+              {recolhido && <SimboloSkyone className="hidden size-8 lg:block" />}
             </div>
             <button
               type="button"
@@ -314,7 +313,7 @@ export function AppShell({
                               aria-current={ativo ? "page" : undefined}
                               className={`relative flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-300 lg:h-[34px] ${recolhido ? "lg:justify-center lg:px-0" : ""} ${
                                 ativo
-                                  ? "bg-purple-700 font-medium text-base-50 shadow-[inset_3px_0_0_0_var(--gold-500)]"
+                                  ? "bg-purple-700 font-medium text-base-50 shadow-[inset_0_0_0_1px_var(--purple-300)]"
                                   : "text-purple-200 hover:bg-purple-700/60 hover:text-base-50"
                               }`}
                             >
@@ -356,6 +355,18 @@ export function AppShell({
           </nav>
 
           <div className="shrink-0 border-t border-white/10 p-2">
+            <div
+              className={`mb-1 flex items-center gap-2.5 px-2.5 py-2 ${recolhido ? "lg:justify-center lg:px-0" : ""}`}
+              title="LuxBrain"
+            >
+              <SimboloLuxbrain className="size-9" />
+              <div className={`min-w-0 leading-tight ${textoMenu}`}>
+                <MarcaLuxbrain />
+                <p className="truncate text-[10px] uppercase tracking-[0.14em] text-purple-300">
+                  {context}
+                </p>
+              </div>
+            </div>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button

@@ -110,6 +110,8 @@ services:
       GATEWAY_PANEL_KEY: ${GATEWAY_PANEL_KEY}
       # Chave de plataforma (CHAVES1). Vazia: a sessão de plataforma usa a chave da empresa e o log avisa uma vez por dia.
       GATEWAY_PLATFORM_KEY: ${GATEWAY_PLATFORM_KEY:-}
+      # Apresentação: "1" mostra iFood e 99Food com dados fictícios (src/lib/gateway/demo-delivery.server.ts). Vazio: dados reais.
+      PAINEL_DEMO_DELIVERY: ${PAINEL_DEMO_DELIVERY:-}
       # Vazio: o convite mostra um link de uso único. Preenchido: o convite sai por e-mail (o GoTrue precisa do SMTP correspondente).
       SMTP_HOST: ${SMTP_HOST:-}
       SITE_URL: ${SITE_URL:-https://painel.luxbrain.com.br}

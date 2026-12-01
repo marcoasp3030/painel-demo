@@ -1,11 +1,54 @@
-export function LuxtiaWordmark({ tone = "light" }: { tone?: "light" | "dark" }) {
+/** Logo Skyone. `light` (texto branco) para fundo marinho, `dark` para fundo claro. */
+export function LogoSkyone({
+  tone = "light",
+  className = "h-6",
+}: {
+  tone?: "light" | "dark";
+  className?: string;
+}) {
+  return (
+    <img
+      src={tone === "light" ? "/images/marca/skyone-logo-branco.png" : "/images/marca/skyone-logo.png"}
+      alt="Skyone"
+      className={`block w-auto max-w-full shrink-0 ${className}`}
+    />
+  );
+}
+
+/** Só o símbolo da Skyone, para o menu recolhido. */
+export function SimboloSkyone({ className = "size-8" }: { className?: string }) {
+  return (
+    <img
+      src="/images/marca/skyone-simbolo.png"
+      alt="Skyone"
+      className={`block shrink-0 object-contain ${className}`}
+    />
+  );
+}
+
+/** Símbolo do LuxBrain num quadrado claro: o traço roxo do logo some sobre o marinho sem ele. */
+export function SimboloLuxbrain({ className = "size-8" }: { className?: string }) {
   return (
     <span
-      className={`font-display text-xl tracking-[0.22em] ${
-        tone === "light" ? "text-base-50" : "text-purple-800"
-      }`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ${className}`}
     >
-      LUX<span className={tone === "light" ? "text-gold-500" : "text-gold-700"}>TIA</span>
+      <img
+        src="/images/marca/luxbrain-simbolo.png"
+        alt=""
+        aria-hidden
+        className="size-full object-contain p-1"
+      />
+    </span>
+  );
+}
+
+/** Nome do produto. `light` para fundo marinho, `dark` para fundo claro. */
+export function MarcaLuxbrain({ tone = "light" }: { tone?: "light" | "dark" }) {
+  return (
+    <span
+      className={`font-sans text-lg font-bold tracking-tight ${tone === "light" ? "text-base-50" : "text-ink-900"}`}
+    >
+      LuxBrain
     </span>
   );
 }

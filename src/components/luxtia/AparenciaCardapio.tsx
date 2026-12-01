@@ -9,11 +9,14 @@ import {
   ExternalLink,
   ImagePlus,
   Loader2,
+  BatteryFull,
   Receipt,
-  ShoppingBag,
+  Search,
+  Signal,
   Store,
   Trash2,
   TriangleAlert,
+  Wifi,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -30,7 +33,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CartaoItem } from "@/components/cardapio/CardapioCliente";
 import { TopoCardapio } from "@/components/cardapio/TopoCardapio";
-import type { ItemCardapio } from "@/lib/cardapio";
+import type { Categoria, ItemCardapio, UnidadeCardapio } from "@/lib/cardapio";
+import { lerCardapio, lerUnidadeCardapio } from "@/lib/cardapio-publico.functions";
 import { reais } from "@/lib/cardapio";
 import {
   avisosDasCores,
@@ -458,9 +462,9 @@ export function AparenciaCardapioTela({ ctx }: { ctx: ContextoGateway }) {
 
         <aside
           aria-label="Prévia"
-          className="flex justify-center border-base-200 bg-base-100 p-4 max-lg:border-t lg:overflow-y-auto lg:border-l"
+          className="flex flex-col items-center gap-4 border-base-200 bg-base-100 px-4 py-5 max-lg:border-t lg:overflow-y-auto lg:border-l"
         >
-          <Vitrine form={form} redes={redesPrevia} />
+          <Vitrine form={form} redes={redesPrevia} empresa={ctx.empresa} />
         </aside>
       </div>
 
@@ -920,8 +924,75 @@ const EXEMPLOS: ItemCardapio[] = [
   },
 ];
 
-/** Usa as mesmas peças da página do cliente, para a prévia não enganar. */
-function Vitrine({ form, redes }: { form: Form; redes: RedeAdmin[] }) {
+type CardapioReal = { empresa: string; unidade: UnidadeCardapio | null; categorias: Categoria[] };
+
+/**
+ * Lê o cardápio de verdade da empresa pelo mesmo caminho da página do cliente: gera um link de
+ * prévia (não envia pedido) e usa o token dele. As cores e imagens vêm do formulário, sem salvar.
+ */
+function useCardapioReal(empresa: ContextoGateway["empresa"]) {
+  const pedirPrevia = useServerFn(previaCardapio);
+  const ler = useServerFn(lerCardapio);
+  const lerUnidade = useServerFn(lerUnidadeCardapio);
+  return useQuery({
+    queryKey: ["cardapio-aparencia", empresa, "vitrine"],
+    staleTime: 5 * 60_000,
+    retry: false,
+    refetchOnWindowFocus: false,
+    queryFn: async (): Promise<CardapioReal | null> => {
+      const { url } = await pedirPrevia({ data: { empresa } });
+      const token = new URL(url).hash.slice(1);
+      if (!token) return null;
+      const r = await ler({ data: { token } });
+      if (!r.ok) return null;
+      const inicio = r.dados as unknown as { empresa: string; unidades?: UnidadeCardapio[] };
+      const unidade = inicio.unidades?.[0] ?? null;
+      let categorias: Categoria[] = [];
+      if (unidade) {
+        const u = await lerUnidade({ data: { token, unidade: unidade.codigo } });
+        if (u.ok) categorias = (u.dados as unknown as { categorias: Categoria[] }).categorias;
+      }
+      return { empresa: inicio.empresa, unidade, categorias };
+    },
+  });
+}
+
+function infosDaUnidade(u: UnidadeCardapio | null) {
+  if (!u) {
+    return [
+      { icone: Bike, titulo: "Entrega", valor: reais(7) },
+      { icone: Store, titulo: "Retirada", valor: "Sem taxa" },
+      { icone: Receipt, titulo: "Mínimo", valor: reais(30) },
+    ];
+  }
+  return [
+    u.faz_entrega
+      ? {
+          icone: Bike,
+          titulo: "Entrega",
+          valor: u.taxa_por_area
+            ? "Conforme o endereço"
+            : u.taxa_entrega !== null
+              ? reais(u.taxa_entrega)
+              : "A confirmar",
+        }
+      : null,
+    u.aceita_retirada ? { icone: Store, titulo: "Retirada", valor: "Sem taxa" } : null,
+    u.pedido_minimo !== null ? { icone: Receipt, titulo: "Mínimo", valor: reais(u.pedido_minimo) } : null,
+  ].flatMap((i) => (i ? [i] : []));
+}
+
+/** Usa as mesmas peças da página do cliente, com o cardápio real da empresa, para a prévia não enganar. */
+function Vitrine({
+  form,
+  redes,
+  empresa,
+}: {
+  form: Form;
+  redes: RedeAdmin[];
+  empresa: ContextoGateway["empresa"];
+}) {
+  const real = useCardapioReal(empresa);
   const cores = {
     cor_primaria: corValida(form.cor_primaria) ? form.cor_primaria : CORES_PADRAO.cor_primaria,
     cor_destaque: corValida(form.cor_destaque) ? form.cor_destaque : CORES_PADRAO.cor_destaque,
@@ -937,67 +1008,136 @@ function Vitrine({ form, redes }: { form: Form; redes: RedeAdmin[] }) {
     banner_url: form.banner_url,
     banner_foco: form.banner_foco,
   });
-  const nome = form.nome_exibicao.trim() || "Sua empresa";
+  const dados = real.data ?? null;
+  const categoriasReais = (dados?.categorias ?? []).filter((c) => c.itens.length > 0);
+  const temItens = categoriasReais.length > 0;
+  const categorias: Categoria[] = temItens
+    ? categoriasReais
+    : [
+        { nome: "Mais pedidos", itens: EXEMPLOS },
+        { nome: "Bebidas", itens: [] },
+      ];
+  const nome = form.nome_exibicao.trim() || dados?.empresa || "Sua empresa";
   const redesAtivas = redesAtivasParaExibir(redes);
+  const origem = real.isPending
+    ? "Carregando o cardápio da empresa…"
+    : temItens
+      ? `Cardápio real${dados?.unidade ? ` · ${dados.unidade.nome}` : ""}`
+      : !dados
+        ? "Não deu para ler o cardápio agora; mostrando itens de exemplo"
+        : !dados.unidade
+          ? "Itens de exemplo: a empresa ainda não tem unidade cadastrada"
+          : "Itens de exemplo: a unidade ainda não tem itens no cardápio";
+
   return (
-    <div className="h-[640px] w-[320px] shrink-0 overflow-hidden rounded-[2.25rem] border-[7px] border-ink-900 bg-ink-900 shadow-xl lg:sticky lg:top-0">
+    <div className="flex w-full flex-col items-center gap-3 lg:sticky lg:top-0">
+      <header className="w-full max-w-[288px]">
+        <p className="text-sm font-semibold text-ink-900">Prévia ao vivo</p>
+        <p className="text-xs text-ink-500">
+          {origem}. As mudanças aparecem aqui antes de salvar.
+        </p>
+      </header>
+
+      {/* Moldura de celular: barra de status, câmera e indicador de início.
+          Desenhada no tamanho real (360 × 720) e reduzida a 80% para caber ao lado do formulário. */}
       <div
-        style={tema.estilo}
-        className={`relative h-full overflow-y-auto overflow-x-hidden bg-base-100 pb-20 text-ink-900 ${tema.classe}`}
-      >
-        <TopoCardapio
-          nome={nome}
-          slogan={form.slogan.trim() || null}
-          unidade="Unidade Centro"
-          aberta
-          podeTrocar={false}
-          logoUrl={form.logo_url}
-          bannerUrl={form.banner_url}
-          bannerFoco={form.banner_foco}
-          infos={[
-            { icone: Bike, titulo: "Entrega", valor: reais(7) },
-            { icone: Store, titulo: "Retirada", valor: "Sem taxa" },
-            { icone: Receipt, titulo: "Mínimo", valor: reais(30) },
-          ]}
-          redes={redesAtivas}
-        />
-        <div className="flex gap-1.5 overflow-hidden px-4 py-3">
-          <span className="shrink-0 rounded-full bg-purple-800 px-3.5 py-1.5 text-sm font-medium text-[var(--cd-sobre)]">
-            Mais pedidos
-          </span>
-          <span className="shrink-0 rounded-full bg-card px-3.5 py-1.5 text-sm font-medium text-ink-700 ring-1 ring-base-200">
-            Bebidas
-          </span>
-        </div>
-        <div className="px-4">
-          <p className="pb-2 font-display text-xl text-[var(--cd-marca)]">Mais pedidos</p>
-          <ul className="grid gap-2">
-            <CartaoItem
-              item={EXEMPLOS[0]!}
-              quantidade={1}
-              abrir={() => undefined}
-              somar={() => undefined}
-              tirar={() => undefined}
+        style={{ zoom: 0.8 }}
+        className="w-[360px] shrink-0 rounded-[3rem] bg-[#1c1c1e] p-[10px] shadow-[0_24px_48px_-12px_rgba(0,11,98,0.35)] ring-1 ring-black/40">
+        <div className="relative h-[720px] overflow-hidden rounded-[2.4rem] bg-black">
+          <div
+            style={tema.estilo}
+            className={`absolute inset-0 overflow-y-auto overflow-x-hidden bg-base-100 pb-10 pt-11 text-ink-900 [scrollbar-width:none] ${tema.classe}`}
+          >
+            <TopoCardapio
+              nome={nome}
+              slogan={form.slogan.trim() || null}
+              unidade={dados?.unidade?.nome ?? "Unidade Centro"}
+              aberta={dados?.unidade ? dados.unidade.aberta_agora : true}
+              podeTrocar={false}
+              logoUrl={form.logo_url}
+              bannerUrl={form.banner_url}
+              bannerFoco={form.banner_foco}
+              infos={infosDaUnidade(dados?.unidade ?? null)}
+              redes={redesAtivas}
             />
-            <CartaoItem
-              item={EXEMPLOS[1]!}
-              quantidade={0}
-              abrir={() => undefined}
-              somar={() => undefined}
-              tirar={() => undefined}
-            />
-          </ul>
-        </div>
-        <RodapeRedes redes={redesAtivas} empresa={nome} />
-        <div className="sticky bottom-3 mx-3 mt-4 flex h-14 items-center gap-3 rounded-2xl bg-purple-800 px-4 text-base font-semibold text-[var(--cd-sobre)] shadow-lg">
-          <span className="relative">
-            <ShoppingBag className="size-5" aria-hidden />
-            <span className="absolute -right-2.5 -top-2.5 flex size-5 items-center justify-center rounded-full bg-[var(--cd-destaque)] text-[11px] font-bold text-[var(--cd-sobre-destaque)]">
-              1
+
+            <div className="sticky top-0 z-10 mt-2 bg-base-100/90 px-4 pt-2 backdrop-blur-md">
+              <div className="relative">
+                <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden />
+                <div className="flex h-11 w-full items-center rounded-full bg-card pl-10 pr-4 text-[15px] text-ink-500 ring-1 ring-base-200">
+                  O que você quer pedir?
+                </div>
+              </div>
+              <div className="-mx-4 flex gap-1.5 overflow-hidden px-4 py-2">
+                {categorias.map((c, i) => (
+                  <span
+                    key={c.nome}
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium ${
+                      i === 0
+                        ? "bg-purple-800 text-[var(--cd-sobre)]"
+                        : "bg-card text-ink-700 ring-1 ring-base-200"
+                    }`}
+                  >
+                    {c.nome}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="px-4">
+              {real.isPending ? (
+                <ul className="space-y-2 pt-2" aria-label="Carregando">
+                  {[0, 1, 2].map((i) => (
+                    <li key={i} className="h-24 animate-pulse rounded-2xl bg-base-200/70" />
+                  ))}
+                </ul>
+              ) : (
+                categorias
+                  .filter((c) => c.itens.length > 0)
+                  .slice(0, 3)
+                  .map((c) => (
+                    <section key={c.nome} aria-label={c.nome} className="pt-2">
+                      <p className="pb-2 pt-1 font-display text-xl text-[var(--cd-marca)]">{c.nome}</p>
+                      <ul className="grid gap-2">
+                        {c.itens.slice(0, 4).map((item) => (
+                          <CartaoItem
+                            key={item.item_id}
+                            item={item}
+                            quantidade={0}
+                            abrir={() => undefined}
+                            somar={() => undefined}
+                            tirar={() => undefined}
+                          />
+                        ))}
+                      </ul>
+                    </section>
+                  ))
+              )}
+            </div>
+            <RodapeRedes redes={redesAtivas} empresa={nome} />
+          </div>
+
+          {/* Barra de status por cima do conteúdo, como no aparelho. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between bg-base-100/95 px-7 text-[13px] font-semibold text-ink-900"
+            style={tema.estilo}
+          >
+            <span>9:41</span>
+            <span className="flex items-center gap-1">
+              <Signal className="size-3.5" />
+              <Wifi className="size-3.5" />
+              <BatteryFull className="size-4" />
             </span>
-          </span>
-          <span className="ml-1">Ver pedido</span>
-          <span className="ml-auto tabular-nums">{reais(39.9)}</span>
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-2.5 z-30 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-2 left-1/2 z-30 h-1 w-28 -translate-x-1/2 rounded-full bg-ink-900/70"
+          />
         </div>
       </div>
     </div>

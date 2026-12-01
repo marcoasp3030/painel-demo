@@ -1,3 +1,14 @@
+## [2026-11-30 13:50] — Super admin marco.santos no ambiente local
+- **Autor:** Grok 4.7
+- **Objetivo:** Fazer o login de super admin `marco.santos@ticway.com.br` entrar no painel local.
+- **Arquivos alterados:** nenhum arquivo do repositório. Conta criada no GoTrue local e papel `super_admin` em `user_roles`.
+- **Resumo das mudanças:** A conta não existia neste banco (só `admin@luxtia.local`). Foi criada com e-mail confirmado e a senha informada nesta sessão. A senha não foi gravada em arquivo.
+- **Decisões e justificativas:** A conta de emergência `admin@luxtia.local` permanece. MFA global está desligado neste ambiente, então o login não pede segunda etapa.
+- **Comandos executados:** login no GoTrue local → HTTP 200; papel conferido no Postgres → `super_admin`
+- **Erros e resoluções:** nenhum
+- **Pendências / TODO:** isto vale só para o Postgres do `painel-local`, não para o servidor publicado
+- **Próximos passos:** entrar em http://127.0.0.1:8081 com esse e-mail
+
 ## [2026-11-04 13:00] — TELAS1: módulos do painel por empresa
 - **Autor:** Claude Opus 5.5
 - **Objetivo:** Cada opção do menu da empresa é um módulo que o super admin libera ou bloqueia por empresa.

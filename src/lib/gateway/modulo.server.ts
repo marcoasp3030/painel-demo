@@ -7,6 +7,7 @@
 import { cabecalhoUnidades, type PapelAcesso } from "@/lib/acesso/papeis";
 import type { ClienteGateway, MetodoGateway, RequisicaoGateway } from "./cliente.server";
 import { GatewayErro } from "./erros";
+import { respostaDemoDelivery } from "./demo-delivery.server";
 
 export const FORMATO_TENANT = /^[a-z0-9_]{3,40}$/;
 
@@ -754,6 +755,9 @@ export function criarModuloGateway(deps: {
               opcoes: Opcoes = {},
             ) {
               try {
+                // Apresentação local: iFood/99Food fictícios (PAINEL_DEMO_DELIVERY=1).
+                const demo = respostaDemoDelivery(metodo, partes, opcoes);
+                if (demo) return demo as { status: number; dados: T };
                 autorizar(papel, metodo, partes, opcoes.corpo);
                 const lista = cabecalhoUnidades(papel, unidades);
                 if (!lista) throw new AcessoNegado("Nenhuma unidade no seu acesso.");
@@ -777,6 +781,8 @@ export function criarModuloGateway(deps: {
           }
           return {
             chamar<T = unknown>(metodo: MetodoGateway, partes: string[], opcoes: Opcoes = {}) {
+              const demo = respostaDemoDelivery(metodo, partes, opcoes);
+              if (demo) return Promise.resolve(demo as { status: number; dados: T });
               // Plataforma não envia X-Tenant-Scope (vê todas as empresas).
               return chamar<T>("plataforma", metodo, partes, { ...opcoes, unidades: "*" });
             },

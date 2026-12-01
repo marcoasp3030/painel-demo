@@ -3,7 +3,7 @@ import { Link, useBlocker } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { FlaskConical, Search } from "lucide-react";
+import { FlaskConical, Info, Search } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -323,19 +323,38 @@ export function ComportamentoAgente({ ctx }: { ctx: ContextoGateway }) {
       {/* Uma barra só: escopo, situação e ações do rascunho. */}
       <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-base-200 px-3 py-1.5">
         <div className="flex min-w-0 flex-1 basis-72 items-center gap-3">
-          <select
-            aria-label="Escopo"
-            className="h-8 min-w-0 max-w-56 flex-1 rounded-md sm:flex-none border bg-card px-2 text-sm font-medium"
-            value={agente}
-            onChange={(e) => trocarEscopo(e.target.value)}
+          <label className="flex shrink-0 items-center gap-2">
+            <span className="text-xs font-medium text-ink-500">Configurar para</span>
+            <select
+              aria-describedby="escopo-explicacao"
+              className="h-8 min-w-0 max-w-56 rounded-md border bg-card px-2 text-sm font-medium"
+              value={agente}
+              onChange={(e) => trocarEscopo(e.target.value)}
+            >
+              <option value="">Todos os agentes (empresa)</option>
+              {listaAgentes.map((a) => (
+                <option key={a.id} value={a.id}>
+                  Só o agente {a.nome}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p
+            id="escopo-explicacao"
+            className="flex min-w-0 items-center gap-1.5 text-xs text-ink-700"
+            title={
+              agente
+                ? `As mudanças feitas aqui valem só para ${nomeAgente ?? "este agente"}. O que não for mudado continua igual à configuração da empresa.`
+                : "Estas regras valem para todos os agentes da empresa. Para mudar algo em um agente só, escolha o agente ao lado."
+            }
           >
-            <option value="">Empresa (todos os agentes)</option>
-            {listaAgentes.map((a) => (
-              <option key={a.id} value={a.id}>
-                Agente: {a.nome}
-              </option>
-            ))}
-          </select>
+            <Info className="size-3.5 shrink-0 text-purple-600" aria-hidden />
+            <span className="truncate">
+              {agente
+                ? `Vale só para ${nomeAgente ?? "este agente"}; o resto segue a empresa`
+                : "Vale para todos os agentes; escolha um para personalizar só ele"}
+            </span>
+          </p>
           <p
             className="hidden min-w-0 truncate text-xs text-ink-500 xl:block"
             title={`${rotuloSegmento(v.segmento)} · perfil ${v.perfil_versao}`}
@@ -410,13 +429,6 @@ export function ComportamentoAgente({ ctx }: { ctx: ContextoGateway }) {
           ) : null}
         </div>
       </div>
-
-      {v.escopo === "agente" ? (
-        <p className="shrink-0 border-b border-base-200 bg-purple-50/60 px-3 py-1 text-xs text-ink-700">
-          Em {nomeAgente ?? agente} vale só o que for diferente da empresa; o resto vem da empresa e
-          do segmento.
-        </p>
-      ) : null}
 
       {r?.desatualizado ? (
         <div
